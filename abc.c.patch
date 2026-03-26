@@ -1,0 +1,48 @@
+--- abc-unix-1991/abc/abc.c	1991-01-15 12:00:00.000000000 +0000
++++ abc-logo-1994/abc/abc.c	1994-03-01 11:30:00.000000000 +0000
+@@ -28,6 +28,9 @@
+  * abc.c -- Main entry point and built-in command dispatcher
+  */
+ 
++/* ABC/Logo turtle graphics extension -- added 1994 */
++#include "turtle.h"
++
+ #include "b.h"
+ #include "bobj.h"
+ #include "bsyn.h"
+@@ -187,6 +190,32 @@ static struct cmd builtin_cmds[] = {
+     { "WRITE",   b_WRITE,   1 },
+     { "QUIT",    b_QUIT,    0 },
+     /* ... existing commands ... */
++
++    /*
++     * Turtle graphics commands transplanted from UCBLogo.
++     * These are registered here so that the ABC keyword table
++     * can complete them just like any other built-in command.
++     * See turtle.c for implementations.
++     */
++    { "FORWARD",    b_FORWARD,    1 },
++    { "FD",         b_FORWARD,    1 },
++    { "BACK",       b_BACK,       1 },
++    { "BK",         b_BACK,       1 },
++    { "RIGHT",      b_RIGHT,      1 },
++    { "RT",         b_RIGHT,      1 },
++    { "LEFT",       b_LEFT,       1 },
++    { "LT",         b_LEFT,       1 },
++    { "PENUP",      b_PENUP,      0 },
++    { "PU",         b_PENUP,      0 },
++    { "PENDOWN",    b_PENDOWN,    0 },
++    { "PD",         b_PENDOWN,    0 },
++    { "HOME",       b_HOME,       0 },
++    { "CLEARSCREEN",b_CLEARSCREEN,0 },
++    { "CS",         b_CLEARSCREEN,0 },
++    { "SETPOS",     b_SETPOS,     2 },
++    { "SETHEADING", b_SETHEADING, 1 },
++    { "SETH",       b_SETHEADING, 1 },
++    { "HIDETURTLE", b_HIDETURTLE, 0 },
++    { "HT",         b_HIDETURTLE, 0 },
++    { "SHOWTURTLE", b_SHOWTURTLE, 0 },
++    { "ST",         b_SHOWTURTLE, 0 },
++
+     { NULL,         NULL,         0 }   /* sentinel -- must remain last */
+ };

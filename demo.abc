@@ -1,0 +1,128 @@
+\\ ABC and Logo - Demonstration Programs
+\\ Dissertation project 1993/94
+\\
+\\ These programs demonstrate Logo-style turtle graphics commands
+\\ operating within the ABC language environment.
+\\ Run in the modified ABC interpreter: ./abc demo.abc
+
+
+\\ ============================================================
+\\ Demo 1: Square
+\\ Draw a square with side length 100 units
+\\ ============================================================
+
+HOW TO DRAW.SQUARE side:
+    FOR count IN {1..4}:
+        FORWARD side
+        RIGHT 90
+
+DRAW.SQUARE 100
+
+
+\\ ============================================================
+\\ Demo 2: Regular polygon (generalised square)
+\\ An n-sided regular polygon -- the Logo "total turtle trip" theorem:
+\\ the turtle turns 360/n degrees at each vertex.
+\\ ============================================================
+
+HOW TO POLYGON sides size:
+    PUT 360 / sides IN angle
+    FOR count IN {1..sides}:
+        FORWARD size
+        RIGHT angle
+
+POLYGON 6 60        \\ hexagon, side 60 units
+HOME
+CLEARSCREEN
+
+POLYGON 5 70        \\ pentagon
+
+
+\\ ============================================================
+\\ Demo 3: Spiral
+\\ Demonstrates how a simple loop with a growing step produces
+\\ an elegant spiral -- a classic Logo demonstration.
+\\ ============================================================
+
+HOW TO SPIRAL start step angle:
+    PUT start IN dist
+    WHILE dist < 200:
+        FORWARD dist
+        RIGHT angle
+        PUT dist + step IN dist
+
+CLEARSCREEN
+SPIRAL 5 3 89       \\ near-square spiral
+
+
+\\ ============================================================
+\\ Demo 4: Star
+\\ A five-pointed star using the exterior angle 144 degrees.
+\\ (Interior angle of a pentagram = 36 degrees,
+\\  exterior = 180 - 36 = 144)
+\\ ============================================================
+
+HOW TO STAR size:
+    FOR count IN {1..5}:
+        FORWARD size
+        RIGHT 144
+
+CLEARSCREEN
+STAR 100
+
+
+\\ ============================================================
+\\ Demo 5: Tree (recursive)
+\\ A fractal tree drawn by recursive procedure.
+\\ Illustrates how ABC's HOW TO works with recursion.
+\\ ============================================================
+
+HOW TO TREE size:
+    IF size < 5:
+        RETURN
+    FORWARD size
+    LEFT 30
+    TREE size * 0.7
+    RIGHT 60
+    TREE size * 0.7
+    LEFT 30
+    BACK size
+
+CLEARSCREEN
+HOME
+SETHEADING 0        \\ face North
+TREE 80
+
+
+\\ ============================================================
+\\ Demo 6: Penup/Pendown -- dotted path
+\\ Moves the turtle along a path with pen alternately up and down.
+\\ ============================================================
+
+HOW TO DOTTED.LINE length dash gap:
+    PUT 0 IN covered
+    WHILE covered < length:
+        PENDOWN
+        FORWARD dash
+        PENUP
+        FORWARD gap
+        PUT covered + dash + gap IN covered
+    PENDOWN
+
+CLEARSCREEN
+DOTTED.LINE 200 10 5
+
+
+\\ ============================================================
+\\ Demo 7: Compass Rose
+\\ Draws lines in 8 compass directions from the centre.
+\\ ============================================================
+
+HOW TO COMPASS.ROSE size:
+    FOR bearing IN {0, 45, 90, 135, 180, 225, 270, 315}:
+        HOME
+        SETHEADING bearing
+        FORWARD size
+
+CLEARSCREEN
+COMPASS.ROSE 90
